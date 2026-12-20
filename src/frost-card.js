@@ -208,11 +208,13 @@ class FrostCard extends RcCard {
           ),
         )
         .catch(() => {
-          // Not offered by this entity (no hourly forecast): left empty, the card reads the other one.
+          // Refused (no live forecasts for this entity, or no such type): fetched with weather.get_forecasts instead,
+          // and again now and then.
           if (this._fc?.id !== id) return null;
-          this._fc[type] ??= [];
-          this._sig = null;
-          this._render();
+          if (this._live) {
+            this._live = false;
+            this._fetch(id);
+          }
           return null;
         });
       (this._subs ||= []).push(sub);
@@ -292,7 +294,9 @@ class FrostCard extends RcCard {
     const tonight = fc?.hourly ? frTonight(fc.hourly, { now, tz, thr, unit, windUnit, current }) : null;
     const nights = fc?.daily || tonight ? frNights(fc?.daily, { now, tz, thr, unit, tonight }) : [];
     const level = tonight?.level ?? nights[0]?.level ?? null;
-    const covered = !!roles.covered && h.states[roles.covered]?.state === "on";
+    // Covered tonight: the helper turned on since the evening's day began, so yesterday's fleece is not counted.
+    const cSt = roles.covered ? h.states[roles.covered] : undefined;
+    const covered = cSt?.state === "on" && !(Date.parse(cSt.last_changed) < frWindow(now, tz).evening);
     const cold = FR_LEVELS.indexOf(level) >= FR_LEVELS.indexOf("frost");
     let state;
     if (!roles.weather || !wSt) state = "none";

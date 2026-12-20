@@ -167,6 +167,21 @@ test("states: covered, hard frost, frost risk, no frost, unavailable, no weather
   assert.match(waiting.shadowRoot.innerHTML, /Waiting for the forecast/);
 });
 
+test("plants covered: only when the helper was turned on this evening, not yesterday's", async () => {
+  const old = await make("frost-card", GARDEN, makeHass({ now: NOW, covered: "yesterday" }));
+  assert.doesNotMatch(old.shadowRoot.innerHTML, /<ha-card class="lvl-covered/);
+  assert.match(old.shadowRoot.innerHTML, /class="adv"/, "the advice again");
+});
+
+test("live forecasts refused: fetched with weather.get_forecasts instead", async () => {
+  const hass = makeHass({ now: NOW });
+  hass.connection.subscribeMessage = () => Promise.reject(new Error("not supported"));
+  const card = await make("frost-card", GARDEN, hass);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(hass.ws.some((m) => m.service === "get_forecasts"), "fetched");
+  assert.doesNotMatch(card.shadowRoot.innerHTML, /Waiting for the forecast/);
+});
+
 test("°F: shown in the weather's unit, the threshold in it too (32 °F by default)", async () => {
   const card = await make("frost-card", GARDEN, makeHass({ now: NOW, unit: "°F", outside: "42" }));
   const html = card.shadowRoot.innerHTML;

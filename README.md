@@ -38,7 +38,7 @@ An illustrated Lovelace card for **frost in the garden**: whether to cover the p
 - **Tonight, hour by hour**, from 18:00 to 09:00: the air (2 m, the forecast) and the **ground**, estimated colder than the air under a clear and calm sky (up to 3 °C), the zone under the threshold shaded and the lowest point marked
 - **The night's figures**: how long the ground stays under the threshold, the wind, the clouds and the dew point (the forecast's, or worked out from the humidity)
 - **The next nights**: tonight and the four after it, each with its lowest temperature and its level — none, risk (within 2 °C of the threshold), frost, hard (3 °C under it)
-- **Plants covered**: one tap turns the `covered` helper on and off; covered, the card says so and the bed is drawn under its fleece tunnel
+- **Plants covered**: one tap turns the `covered` helper on and off; covered, the card says so and the bed is drawn under its fleece tunnel. Only a helper turned on since the evening's day began counts, so yesterday's fleece needs no automation to reset it
 - **Remind me**: runs `remind_action` — a script gets the time to be reminded at (half an hour before the advice) as `at`
 - **Illustrated header**: a young apple tree in blossom, a raised bed with its seedlings, a glass cloche, a garden thermometer whose column follows the temperature outside and a puddle; on a frosty night the grass turns white, the puddle ices over and **frost crystals sparkle**; night with a dark theme
 - **Followed live**: the forecasts come from Home Assistant as they change (`weather/subscribe_forecast`)

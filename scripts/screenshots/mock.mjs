@@ -64,7 +64,7 @@ export const setup = (s) => {
       states: {
         "weather.home": st("weather.home", v.clouds > 50 ? "cloudy" : "clear-night", { temperature: v.now, temperature_unit: "°C", wind_speed_unit: "km/h", supported_features: 3, friendly_name: "Home" }),
         "sensor.outdoor_temperature": st("sensor.outdoor_temperature", String(v.now), { unit_of_measurement: "°C", device_class: "temperature", friendly_name: "Outdoor temperature" }),
-        "input_boolean.plants_covered": st("input_boolean.plants_covered", v.covered ? "on" : "off", { friendly_name: "Plants covered" }),
+        "input_boolean.plants_covered": { ...st("input_boolean.plants_covered", v.covered ? "on" : "off", { friendly_name: "Plants covered" }), last_changed: new Date(NOW - 36e5).toISOString() },
         "script.frost_reminder": st("script.frost_reminder", "off", { friendly_name: "Frost reminder" }),
       },
       __ws: { forecasts: forecasts(v) },

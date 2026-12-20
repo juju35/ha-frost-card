@@ -35,7 +35,7 @@ export const makeHass = ({ now = Date.now(), forecast = {}, lows, covered = "off
     states: {
       "weather.home": st("weather.home", "clear-night", { temperature_unit: unit, wind_speed_unit: "km/h", supported_features: 3, friendly_name: "Home" }),
       "sensor.outdoor_temperature": st("sensor.outdoor_temperature", outside, { unit_of_measurement: unit, device_class: "temperature", friendly_name: "Outdoor temperature" }),
-      "input_boolean.plants_covered": st("input_boolean.plants_covered", covered, { friendly_name: "Plants covered" }),
+      "input_boolean.plants_covered": { ...st("input_boolean.plants_covered", covered === "yesterday" ? "on" : covered, { friendly_name: "Plants covered" }), last_changed: new Date(now - (covered === "yesterday" ? 30 : 1) * 36e5).toISOString() },
       "script.frost_reminder": st("script.frost_reminder", "off", { friendly_name: "Frost reminder" }),
     },
     calls: [],
