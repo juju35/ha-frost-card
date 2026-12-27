@@ -1,6 +1,6 @@
 {
   "name": "ha-frost-card",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Illustrated Lovelace card for Home Assistant: tonight's frost in the garden, hour by hour, and the next nights.",
   "repository": {
     "type": "git",
