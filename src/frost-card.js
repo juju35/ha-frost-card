@@ -531,8 +531,8 @@ class FrostCard extends RcCard {
   }
 
   _bindAfter(root) {
-    for (const b of root.querySelectorAll("[data-cover]") || []) b.addEventListener("click", () => rcCall(this._hass, "homeassistant", "toggle", { entity_id: b.dataset.cover }));
-    for (const b of root.querySelectorAll("[data-remind]") || []) b.addEventListener("click", () => this._remind(b.dataset.remind, b.dataset.at));
+    for (const b of root.querySelectorAll("[data-cover]") || []) rcOn(b, "click", () => rcCall(this._hass, "homeassistant", "toggle", { entity_id: b.dataset.cover }));
+    for (const b of root.querySelectorAll("[data-remind]") || []) rcOn(b, "click", () => this._remind(b.dataset.remind, b.dataset.at));
   }
 
   static styles = `
@@ -725,7 +725,7 @@ class FrostMiniCard extends rcMini(FrostCard, "frost-mini-card", "") {
     if (!drawn) return;
     const root = this.shadowRoot;
     if (banner && c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
-    for (const el of root.querySelectorAll(".r[data-id]")) if (el.dataset.id) el.addEventListener("click", () => rcMoreInfo(this, el.dataset.id));
+    for (const el of root.querySelectorAll(".r[data-id]")) if (el.dataset.id) rcOn(el, "click", () => rcMoreInfo(this, el.dataset.id));
     this._fitPill();
   }
 }
